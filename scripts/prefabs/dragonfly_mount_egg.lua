@@ -4,6 +4,11 @@ local assets =
     Asset("ANIM", "anim/dragonfly_mount_baby.zip"),
 }
 
+local WAX_FADE_IN_TIME = 0.8
+local WAX_FATE_TIME = 0.7
+local WAX_FADE_OUT_TIME = 1.5
+local WAX_DARK_MULTCOLOR = {0.2, 0.2, 0.2, 1}
+
 local loot_cold =
 {
     "rocks",
@@ -65,16 +70,19 @@ local function CheckHatch(inst)
 end
 
 local function OnDropped(inst)
-    inst.components.hatchable:StartUpdating()
-    CheckHatch(inst)
+    if inst.components.hatchable then
+        inst.components.hatchable:StartUpdating()
+        CheckHatch(inst)
+    end
 end
 
 local function OnPutInInventory(inst)
-    inst.components.hatchable:StopUpdating()
+    if inst.components.hatchable then
+        inst.components.hatchable:StopUpdating()
+    end
 end
 
 local function OnLoadPostPass(inst)
-    --V2C: in case of load order of hatchable and inventoryitem components
     if inst.components.inventoryitem:IsHeld() then
         OnPutInInventory(inst)
     end
@@ -112,6 +120,9 @@ local function OnHatchState(inst, state)
 end
 
 local function describe(inst)
+    if inst:HasTag("waxedplant") then
+        return "WAXED"
+    end
     local state = inst.components.hatchable.state
     return (state == "uncomfy" and "COLD")
         or (state == "comfy" and "COMFY")
@@ -129,6 +140,65 @@ end
 
 local OVERSIZED_PHYSICS_RADIUS = 0.1
 
+local function OnWaxed(inst, doer, waxitem)
+    if inst:HasTag("waxedplant") then
+        return false
+    end
+
+    inst:AddTag("waxedplant")
+
+    inst:RemoveTag("waxable")
+    inst:RemoveTag("needswaxspray")
+    inst:RemoveComponent("waxable")
+
+    if inst.components.hatchable then
+        inst.components.hatchable:StopUpdating()
+    end
+    inst:RemoveComponent("hatchable")
+    inst:RemoveComponent("playerprox")
+
+    inst.AnimState:PlayAnimation("idle", true)
+
+    local fx = SpawnPrefab("beeswax_spray_fx")
+    if fx ~= nil then
+        fx.Transform:SetPosition(inst.Transform:GetWorldPosition())
+    end
+
+    inst:AddComponent("colourtweener")
+    inst.components.colourtweener:StartTween(WAX_DARK_MULTCOLOR, WAX_FADE_IN_TIME, function()
+        inst:DoTaskInTime(WAX_FATE_TIME, function()
+            if inst.components.colourtweener then
+                inst.components.colourtweener:StartTween({1, 1, 1, 1}, WAX_FADE_OUT_TIME, function()
+                    inst:RemoveComponent("colourtweener")
+                end)
+            end
+        end)
+    end)
+
+    return true
+end
+
+local function OnSave(inst, data)
+    if inst:HasTag("waxedplant") then
+        data.waxed = true
+    end
+end
+
+local function OnLoad(inst, data)
+    if data and data.waxed then
+        inst:AddTag("waxedplant")
+        inst:RemoveTag("waxable")
+        inst:RemoveTag("needswaxspray")
+        inst:RemoveComponent("waxable")
+        if inst.components.hatchable then
+            inst.components.hatchable:StopUpdating()
+        end
+        inst:RemoveComponent("hatchable")
+        inst:RemoveComponent("playerprox")
+        inst.AnimState:PlayAnimation("idle", true)
+    end
+end
+
 local function onhammered(inst, worker)
     inst.AnimState:PlayAnimation("hit_break")
     inst:ListenForEvent("animover", function()
@@ -141,7 +211,7 @@ local function onhit(inst, worker)
     inst.AnimState:PlayAnimation("hit")
 end
 
-local function common_fn(anim)
+local function common_fn(anim, is_waxable)
     local inst = CreateEntity()
 
     inst.entity:AddTransform()
@@ -150,6 +220,11 @@ local function common_fn(anim)
     inst.entity:AddNetwork()
 
     inst:AddTag("heavy")
+
+    if is_waxable then
+        inst:AddTag("waxable")
+        inst:AddTag("needswaxspray")
+    end
 
     MakeHeavyObstaclePhysics(inst, OVERSIZED_PHYSICS_RADIUS)
     inst:SetPhysicsRadiusOverride(OVERSIZED_PHYSICS_RADIUS)
@@ -194,6 +269,8 @@ local function common_fn(anim)
     inst.components.inventoryitem:SetOnDroppedFn(OnDropped)
     inst.components.inventoryitem:SetOnPutInInventoryFn(OnPutInInventory)
 
+    inst.OnSave = OnSave
+    inst.OnLoad = OnLoad
     inst.OnLoadPostPass = OnLoadPostPass
     inst.StartSpawn = StartSpawn
     inst.SpawnBabyDragonfly = SpawnBabyDragonfly
@@ -202,11 +279,15 @@ local function common_fn(anim)
 end
 
 local function default()
-    local inst = common_fn("idle")
+    local inst = common_fn("idle", true)
 
     if not TheWorld.ismastersim then
         return inst
     end
+
+    inst:AddComponent("waxable")
+    inst.components.waxable:SetWaxfn(OnWaxed)
+    inst.components.waxable:SetNeedsSpray(true)
 
     inst:AddComponent("workable")
     inst.components.workable:SetWorkAction(ACTIONS.HAMMER)
@@ -218,7 +299,7 @@ local function default()
 end
 
 local function cracked()
-    local inst = common_fn("happy")
+    local inst = common_fn("happy", true)
 
     if not TheWorld.ismastersim then
         return inst
@@ -231,6 +312,10 @@ local function cracked()
     inst:AddComponent("playerprox")
     inst.components.playerprox:SetDist(4, 6)
     inst.components.playerprox:SetOnPlayerNear(CheckHatch)
+
+    inst:AddComponent("waxable")
+    inst.components.waxable:SetWaxfn(OnWaxed)
+    inst.components.waxable:SetNeedsSpray(true)
 
     return inst
 end

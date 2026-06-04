@@ -2,6 +2,12 @@ STRINGS.SKIN_NAMES.saddle_dragonfly_yule = "冬季盛宴"
 STRINGS.SKIN_NAMES.saddle_dragonfly_moonmaw = "月光龙蝇"
 STRINGS.SKIN_NAMES.saddle_dragonfly_antlion = "蚁狮"
 
+local function SetCharacterDescribe(character, prefab, data)
+    STRINGS.CHARACTERS[character] = STRINGS.CHARACTERS[character] or {}
+    STRINGS.CHARACTERS[character].DESCRIBE = STRINGS.CHARACTERS[character].DESCRIBE or {}
+    STRINGS.CHARACTERS[character].DESCRIBE[prefab] = data
+end
+
 STRINGS.NAMES.DRAGONFLY_MOUNT = "友好龙蝇"
 STRINGS.CHARACTERS.GENERIC.DESCRIBE.DRAGONFLY_MOUNT = {
     BABY = "它曾是个可怕的巨兽，现在却是个小小的萌物。",
@@ -26,14 +32,52 @@ STRINGS.CHARACTERS.GENERIC.DESCRIBE.SADDLE_DRAGONFLY = "一匹适合龙蝇的鞍
 STRINGS.RECIPE_DESC.SADDLE_DRAGONFLY = "给你的龙蝇朋友装上鞍。"
 
 STRINGS.NAMES.DRAGONFLY_MOUNT_EGG = "龙蝇蛋"
-STRINGS.CHARACTERS.GENERIC.DESCRIBE.DRAGONFLY_MOUNT_EGG = "一颗神秘的龙蝇蛋。"
+STRINGS.CHARACTERS.GENERIC.DESCRIBE.DRAGONFLY_MOUNT_EGG = {
+    GENERIC = "一颗神秘的龙蝇蛋。",
+    WAXED = "蜡封住了蛋壳，再也不会孵化了。",
+}
+SetCharacterDescribe("WILSON", "DRAGONFLY_MOUNT_EGG", { WAXED = "蜡封住了蛋壳，再也不会孵化了。" })
+SetCharacterDescribe("WILLOW", "DRAGONFLY_MOUNT_EGG", { WAXED = "连一点温度都没了，真没劲。" })
+SetCharacterDescribe("WOLFGANG", "DRAGONFLY_MOUNT_EGG", { WAXED = "蛋不动了！蛋死了吗？害怕！" })
+SetCharacterDescribe("WX78", "DRAGONFLY_MOUNT_EGG", { WAXED = "有机体已妥善保存，不错。" })
+SetCharacterDescribe("WENDY", "DRAGONFLY_MOUNT_EGG", { WAXED = "永远不会降生……真令人羡慕。" })
+SetCharacterDescribe("WICKERBOTTOM", "DRAGONFLY_MOUNT_EGG", { WAXED = "蜂蜡气密层中止了胚胎发育。" })
+SetCharacterDescribe("WOODIE", "DRAGONFLY_MOUNT_EGG", { WAXED = "这蛋哪儿也去不了了，嗯。" })
+SetCharacterDescribe("WAXWELL", "DRAGONFLY_MOUNT_EGG", { WAXED = "蜡做的牢笼，真是贴切。" })
+SetCharacterDescribe("WATHGRITHR", "DRAGONFLY_MOUNT_EGG", { WAXED = "里面的火焰被掐灭了！" })
+SetCharacterDescribe("WEBBER", "DRAGONFLY_MOUNT_EGG", { WAXED = "我们再也听不到里面的声音了……" })
+SetCharacterDescribe("WINONA", "DRAGONFLY_MOUNT_EGG", { WAXED = "封死了，现在也没啥办法了。" })
+SetCharacterDescribe("WORTOX", "DRAGONFLY_MOUNT_EGG", { WAXED = "没有灵魂能逃出这蜡壳。" })
+SetCharacterDescribe("WORMWOOD", "DRAGONFLY_MOUNT_EGG", { WAXED = "卡住了。不长了。小蛋蛋好可怜。" })
+SetCharacterDescribe("WARLY", "DRAGONFLY_MOUNT_EGG", { WAXED = "保存了，但不是美味的那种。" })
+SetCharacterDescribe("WURT", "DRAGONFLY_MOUNT_EGG", { WAXED = "呃噗，蛋被封住了，没宝宝了。" })
+SetCharacterDescribe("WALTER", "DRAGONFLY_MOUNT_EGG", { WAXED = "就像琥珀里的虫子一样！" })
+SetCharacterDescribe("WANDA", "DRAGONFLY_MOUNT_EGG", { WAXED = "时间在这颗蛋上静止了。永远。" })
 
 STRINGS.NAMES.DRAGONFLY_MOUNT_EGG_CRACKED = "龙蝇蛋"
 STRINGS.CHARACTERS.GENERIC.DESCRIBE.DRAGONFLY_MOUNT_EGG_CRACKED = {
     COLD = "它正在变冷，我觉得这不好。",
 	COMFY = "我几乎能想象它在微笑。",
     GENERIC = "它正在孵化！",
+    WAXED = "蜡封住了蛋壳，再也不会孵化了。",
 }
+SetCharacterDescribe("WILSON", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "蜡封住了蛋壳，再也不会孵化了。" })
+SetCharacterDescribe("WILLOW", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "连一点温度都没了，真没劲。" })
+SetCharacterDescribe("WOLFGANG", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "蛋不动了！蛋死了吗？害怕！" })
+SetCharacterDescribe("WX78", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "有机体已妥善保存，不错。" })
+SetCharacterDescribe("WENDY", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "永远不会降生……真令人羡慕。" })
+SetCharacterDescribe("WICKERBOTTOM", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "蜂蜡气密层中止了胚胎发育。" })
+SetCharacterDescribe("WOODIE", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "这蛋哪儿也去不了了，嗯。" })
+SetCharacterDescribe("WAXWELL", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "蜡做的牢笼，真是贴切。" })
+SetCharacterDescribe("WATHGRITHR", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "里面的火焰被掐灭了！" })
+SetCharacterDescribe("WEBBER", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "我们再也听不到里面的声音了……" })
+SetCharacterDescribe("WINONA", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "封死了，现在也没啥办法了。" })
+SetCharacterDescribe("WORTOX", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "没有灵魂能逃出这蜡壳。" })
+SetCharacterDescribe("WORMWOOD", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "卡住了。不长了。小蛋蛋好可怜。" })
+SetCharacterDescribe("WARLY", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "保存了，但不是美味的那种。" })
+SetCharacterDescribe("WURT", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "呃噗，蛋被封住了，没宝宝了。" })
+SetCharacterDescribe("WALTER", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "就像琥珀里的虫子一样！" })
+SetCharacterDescribe("WANDA", "DRAGONFLY_MOUNT_EGG_CRACKED", { WAXED = "时间在这颗蛋上静止了。永远。" })
 
 STRINGS.CHARACTERS.GENERIC.ANNOUNCE_DRAGONFLY_NEED_SADDLE = "我需要给它装上鞍才能骑乘它。"
 STRINGS.CHARACTERS.GENERIC.ANNOUNCE_DRAGONFLY_NEED_FOOD = "我需要给它喂食才能骑乘它。"
