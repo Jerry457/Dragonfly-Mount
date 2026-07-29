@@ -807,7 +807,7 @@ local function fn()
 
     inst:AddComponent("hunger")
     inst.components.hunger:SetMax(TUNING.BEEFALO_HUNGER)
-    inst.components.hunger:SetRate(TUNING.BEEFALO_HUNGER_RATE)
+    inst.components.hunger:SetRate(TUNING.BEEFALO_HUNGER_RATE * TUNING.DRAGONFLY_MOUNT_HUNGER_RATE_MULT)
     inst.components.hunger:SetPercent(0.05)
     inst.components.hunger:SetOverrideStarveFn(OnStarving)
 
