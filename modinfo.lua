@@ -1,6 +1,6 @@
 -- This information tells other players more about the mod
 name = "Move!!Dragonfly"
-version = "26.06.04"
+version = "26.07.29"
 
 local ZH = (locale == "zh" or locale == "zhr")
 
